@@ -19,7 +19,7 @@ function Nav() {
   return (
     <header className="nav">
       <a className="nav-brand" href="#top" aria-label="Bloom home">
-        <img src="/logo.png" alt="" width="32" height="32" />
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/></svg>
         <span>bloom</span>
       </a>
       <button type="button" className="liquid-glass nav-menu">
@@ -37,7 +37,7 @@ function Nav() {
 function HeroCenter() {
   return (
     <div className="hero-center">
-      <img src="/logo.png" alt="Bloom" width="80" height="80" className="hero-logo" />
+      <img src="/logo.png" alt="Bloom" width="80" height="80" className="hero-logo rounded-2xl" />
       <h1 className="hero-title">
         Innovating the spirit of <em>bloom</em> AI
       </h1>
@@ -160,7 +160,7 @@ function RightPanel() {
           </div>
         </div>
         <div className="liquid-glass sculpt-card">
-          <img src="/hero-flowers.png" alt="" width="96" height="64" className="sculpt-thumb" />
+          <img src="/hero-flowers.png" alt="Flowers" width="96" height="64" className="sculpt-thumb rounded-lg object-cover" />
           <div className="sculpt-copy">
             <h3>Advanced Plant Sculpting</h3>
             <p>Full 3D control, stem by stem.</p>
