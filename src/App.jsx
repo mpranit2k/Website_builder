@@ -1,18 +1,5 @@
 import "./index.css";
-
-function VideoBackground() {
-  return (
-    <div className="video-background" aria-hidden="true">
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4"
-      />
-    </div>
-  );
-}
+import HeroShader, { PlantCanvas } from "./components/HeroShader";
 
 function IconChip({ children, label }) {
   return (
@@ -245,6 +232,7 @@ function Feature3D() {
           <li>Export the model to share with a client or a grower.</li>
         </ul>
         <p className="feature-close">Design the thing you actually want to live with. Then grow it.</p>
+        <PlantCanvas className="plant-stage" />
       </div>
     </section>
   );
@@ -352,7 +340,7 @@ function Footer() {
 export default function App() {
   return (
     <div className="app">
-      <VideoBackground />
+      <HeroShader className="shader-hero" />
       <main className="app-content">
         <Hero />
         <ValueProp />
