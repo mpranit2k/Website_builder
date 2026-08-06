@@ -1,5 +1,11 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import "./index.css";
 import HeroShader, { PlantCanvas } from "./components/HeroShader";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function IconChip({ children, label }) {
   return (
@@ -338,8 +344,79 @@ function Footer() {
 }
 
 export default function App() {
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return undefined;
+
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    const raf = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    const ctx = gsap.context(() => {
+      gsap.from(".nav, .hero-logo, .hero-title, .hero-sub, .hero-cta, .hero-pills .pill, .hero-quote", {
+        y: 40,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.9,
+        ease: "power3.out",
+        delay: 0.2,
+      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".feature-3d",
+            start: "top top",
+            end: "+=140%",
+            pin: true,
+            scrub: 1,
+          },
+        })
+        .from(".feature-3d .section-title", { opacity: 0, y: 60 })
+        .from(".feature-3d .section-intro", { opacity: 0, y: 40 }, "-=0.4")
+        .from(".feature-3d .feature-list li", { opacity: 0, y: 40, stagger: 0.15 }, "-=0.4")
+        .from(".feature-close, .plant-stage", { opacity: 0, scale: 0.92 }, "-=0.5");
+
+      gsap.from(".testimonial", {
+        scrollTrigger: {
+          trigger: ".social-proof",
+          start: "top 72%",
+        },
+        y: 50,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+
+      gsap.from(".stat", {
+        scrollTrigger: {
+          trigger: ".stat-grid",
+          start: "top 85%",
+        },
+        y: 30,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.7,
+        ease: "power3.out",
+      });
+    }, rootRef);
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <div className="app">
+    <div className="app" ref={rootRef}>
       <HeroShader className="shader-hero" />
       <main className="app-content">
         <Hero />
