@@ -196,6 +196,7 @@ function ValueProp() {
         <p className="section-intro">You start with a thought, a color, a season. Bloom does the hard part.</p>
         <div className="pillar-grid">
           <article className="pillar" id="gallery">
+            <img src="/gallery.png" alt="Artistic Gallery" className="w-full h-40 object-cover rounded-xl mb-4" />
             <h3>Artistic Gallery</h3>
             <p>
               A library of finished designs by working florists and plant designers. Pull one apart, see how it was
@@ -203,6 +204,7 @@ function ValueProp() {
             </p>
           </article>
           <article className="pillar" id="generation">
+            <img src="/generation.png" alt="AI Generation" className="w-full h-40 object-cover rounded-xl mb-4" />
             <h3>AI Generation</h3>
             <p>
               Type a mood, a room, an occasion. Bloom drafts layouts, plant mixes, and palettes in seconds. Your taste
@@ -210,6 +212,7 @@ function ValueProp() {
             </p>
           </article>
           <article className="pillar" id="structures">
+            <img src="/sculpting.png" alt="3D Structures" className="w-full h-40 object-cover rounded-xl mb-4" />
             <h3>3D Structures</h3>
             <p>
               Skip the flat sketch. Rotate the arrangement, walk around it, check the light before you touch a single
