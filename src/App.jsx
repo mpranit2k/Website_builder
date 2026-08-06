@@ -22,7 +22,7 @@ function Nav() {
         <img src="/logo.png" alt="" width="32" height="32" />
         <span>bloom</span>
       </a>
-      <button type="button" className="liquid-glass nav-menu btn-press">
+      <button type="button" className="liquid-glass nav-menu">
         <span className="nav-menu-label">Menu</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6" />
@@ -58,17 +58,17 @@ function HeroCenter() {
       </div>
       <ul className="hero-pills" aria-label="Bloom features">
         <li>
-          <a className="liquid-glass pill btn-press" href="#gallery">
+          <a className="liquid-glass pill" href="#gallery">
             Artistic Gallery
           </a>
         </li>
         <li>
-          <a className="liquid-glass pill btn-press" href="#generation">
+          <a className="liquid-glass pill" href="#generation">
             AI Generation
           </a>
         </li>
         <li>
-          <a className="liquid-glass pill btn-press" href="#structures">
+          <a className="liquid-glass pill" href="#structures">
             3D Structures
           </a>
         </li>
@@ -124,7 +124,7 @@ function RightPanel() {
             </svg>
           </a>
         </div>
-        <button type="button" className="liquid-glass account-btn btn-press" aria-label="Account">
+        <button type="button" className="liquid-glass account-btn" aria-label="Account">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z" />
           </svg>
@@ -165,7 +165,7 @@ function RightPanel() {
             <h3>Advanced Plant Sculpting</h3>
             <p>Full 3D control, stem by stem.</p>
           </div>
-          <button type="button" className="sculpt-add btn-press" aria-label="Add">
+          <button type="button" className="sculpt-add" aria-label="Add">
             +
           </button>
         </div>
@@ -357,13 +357,13 @@ export default function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      gsap.from(".nav, .hero-logo, .hero-title, .hero-sub, .hero-cta, .hero-pills .pill, .hero-quote", {
-        y: 40,
+      gsap.from(".hero-logo, .hero-title, .hero-cta, .hero-pills", {
+        y: 32,
         opacity: 0,
-        stagger: 0.08,
-        duration: 0.9,
+        stagger: 0.1,
+        duration: 0.8,
         ease: "power3.out",
-        delay: 0.2,
+        delay: 0.1,
       });
 
       gsap
@@ -379,17 +379,17 @@ export default function App() {
         .from(".feature-3d .section-title", { opacity: 0, y: 60 })
         .from(".feature-3d .section-intro", { opacity: 0, y: 40 }, "-=0.4")
         .from(".feature-3d .feature-list li", { opacity: 0, y: 40, stagger: 0.15 }, "-=0.4")
-        .from(".feature-close, .plant-stage", { opacity: 0, scale: 0.92 }, "-=0.5");
+        .from(".feature-close, .plant-stage", { opacity: 0, scale: 0.94 }, "-=0.5");
 
       gsap.from(".testimonial", {
         scrollTrigger: {
           trigger: ".social-proof",
           start: "top 72%",
         },
-        y: 50,
+        y: 48,
         opacity: 0,
         stagger: 0.15,
-        duration: 0.8,
+        duration: 0.7,
         ease: "power3.out",
       });
 
@@ -398,11 +398,10 @@ export default function App() {
           trigger: ".stat-grid",
           start: "top 85%",
         },
-        y: 30,
         opacity: 0,
-        stagger: 0.12,
-        duration: 0.7,
-        ease: "power3.out",
+        y: 24,
+        duration: 0.5,
+        ease: "power2.out",
       });
     }, rootRef);
 

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
@@ -36,7 +36,7 @@ const fragmentShader = `
     float v = 0.0;
     float amp = 0.5;
     mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 3; i++) {
       v += amp * noise(p);
       p = rot * p * 2.03;
       amp *= 0.5;
@@ -81,6 +81,7 @@ function LiquidPlane() {
   const meshRef = useRef(null);
   const lastTime = useRef(0);
   const reduced = usePrefersReducedMotion();
+  const { viewport } = useThree();
 
   const uniforms = useMemo(
     () => ({
@@ -90,20 +91,24 @@ function LiquidPlane() {
     []
   );
 
-  useFrame(({ clock, viewport }) => {
+  useEffect(() => {
+    if (!meshRef.current) return;
+    meshRef.current.scale.x = viewport.width;
+    meshRef.current.scale.y = viewport.height;
+    uniforms.uAspect.value = viewport.width / viewport.height;
+  }, [viewport.width, viewport.height, uniforms]);
+
+  useFrame(({ clock }) => {
     if (!meshRef.current) return;
     const now = clock.getElapsedTime();
     const delta = Math.min(now - lastTime.current, 0.1) * (reduced ? 0.02 : 1);
     lastTime.current = now;
     uniforms.uTime.value += delta;
-    uniforms.uAspect.value = viewport.width / viewport.height;
-    meshRef.current.scale.x = viewport.width;
-    meshRef.current.scale.y = viewport.height;
   });
 
   return (
     <mesh ref={meshRef}>
-      <planeGeometry args={[1, 1, 64, 64]} />
+      <planeGeometry args={[1, 1, 48, 48]} />
       <shaderMaterial vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} />
     </mesh>
   );
@@ -236,12 +241,13 @@ function FeatureScene() {
 }
 
 function createCanvas(props) {
-  const { children, className, style, ...rest } = props;
+  const { children, className, style, frameloop = "always", antialias = true, innerRef, ...rest } = props;
   return (
-    <div className={className} style={style} aria-hidden="true">
+    <div ref={innerRef} className={className} style={style} aria-hidden="true">
       <Canvas
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={[1, 1.25]}
+        frameloop={frameloop}
+        gl={{ antialias, alpha: true, powerPreference: "high-performance" }}
         camera={{ position: [0, 0, 4], fov: 45, near: 0.1, far: 100 }}
         {...rest}
       >
@@ -251,10 +257,40 @@ function createCanvas(props) {
   );
 }
 
+function useInView() {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries[0].isIntersecting),
+      { rootMargin: "200px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return [ref, inView];
+}
+
 export default function HeroShader({ className, style }) {
-  return createCanvas({ className, style, children: <HeroScene /> });
+  return createCanvas({
+    className,
+    style,
+    antialias: false,
+    children: <HeroScene />,
+  });
 }
 
 export function PlantCanvas({ className, style }) {
-  return createCanvas({ className, style, children: <FeatureScene /> });
+  const [ref, inView] = useInView();
+  return createCanvas({
+    className,
+    style,
+    frameloop: inView ? "always" : "demand",
+    children: <FeatureScene />,
+    innerRef: ref,
+  });
 }
